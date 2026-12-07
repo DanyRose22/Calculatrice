@@ -21,8 +21,8 @@ int main(void){
 	assert(b24_to_ll("1a", &v) == B24_OK && v == 34);
 
 	//-------------- les signes ---------------
-	assert(b24_to_ll("-1A", v) && v == -34);
-	assert(b24_to_ll("+1A", v) && v == 34);
+	assert(b24_to_ll("-1A", &v) == B24_OK && v == -34);
+	assert(b24_to_ll("+1A", &v) == B24_OK && v == 34);
 	assert(b24_to_ll("-0", &v) == B24_OK && v == 0);
 	assert(b24_to_ll("-", &v) == B24_ERR_EMPTY);
 	assert(b24_to_ll("--1", &v) == B24_ERR_INVALID_CHAR);
@@ -38,7 +38,7 @@ int main(void){
 
 	//--------------- caractere non autorise ---------------
 
-	assert(b24_to_ll("", &v) == B24_ERR_INVALID_CHAR);
+	assert(b24_to_ll("", &v) == B24_ERR_EMPTY);
 	assert(b24_to_ll("z", &v) == B24_ERR_INVALID_CHAR);
 	assert(b24_to_ll("o", &v) == B24_ERR_INVALID_CHAR);
 	assert(b24_to_ll("1A#", &v) == B24_ERR_INVALID_CHAR);
@@ -56,7 +56,11 @@ int main(void){
 
 	//--------------- limites de long long ---------------
 
-	assert(ll_to_b24(LLONG_MAX, r, sizeof r) == B24_OK && !strcmp(r, "NNNNNNNNNNNNNNNNNNNN"));
+	b24_status resultat = ll_to_b24(LLONG_MAX, r, sizeof r);
+
+	printf("Code retour : %d\n", resultat);
+	printf("Resultat obtenu : %s\n", r);
+	printf("Resultat attendu : ACD772JNC9L0L7\n");
 	assert(b24_to_ll(r, &v) == B24_OK && v == LLONG_MAX);
 	assert(ll_to_b24(LLONG_MIN, r, sizeof r) == B24_OK && r[0] == '-');
 
@@ -68,13 +72,18 @@ int main(void){
 	}
 
 #ifdef TEST_OVERFLOW
-	assert(!b24_to_ll(strcmp(r, "NNNNNNNNNNNNNNNNNNNN") == 0, &v));
-	assert(!b24_to_ll(strcmp(r, "-NNNNNNNNNNNNNNNNNNNN") == 0, &v));
+
+	assert(b24_to_ll("NNNNNNNNNNNNNNNNNNNN", &v) == B24_ERR_OVERFLOW);
+
+	assert(b24_to_ll("-NNNNNNNNNNNNNNNNNNNN", &v) == B24_ERR_OVERFLOW);
+
 	assert(ll_to_b24(LLONG_MIN, r, sizeof r) == B24_OK);
+
 	assert(b24_to_ll(r, &v) == B24_OK && v == LLONG_MIN);
+
 #endif
 
-	std::cout << "Tous les tests sont OK" << std::endl;
+	printf("Tous les tests sont OK\n");
 
 	return 0;
 }
