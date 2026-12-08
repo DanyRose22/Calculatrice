@@ -1,5 +1,4 @@
 #include "base24.h"
-#include <ctype.h>
 #include <limits.h>
 #include <string.h>
 
@@ -31,6 +30,7 @@ b24_status b24_to_ll(const char* str, long long* out)
     unsigned long long limite;
     int signe = 1;
     int chiffre;
+
 
     // Vérifier si la chaîne est vide
     if (*str == '\0')
@@ -110,6 +110,7 @@ b24_status ll_to_b24(long long value, char* buf, size_t size)
     size_t longueur;
     int negatif = 0;
 
+    
     if (value < 0)
     {
         negatif = 1;

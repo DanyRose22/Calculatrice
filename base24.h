@@ -4,8 +4,10 @@
 #include <stddef.h>
 
 typedef enum {
-    B24_OK = 0, B24_ERR_EMPTY, B24_ERR_INVALID_CHAR,
-    B24_ERR_OVERFLOW
+    B24_OK = 0,
+    B24_ERR_EMPTY,
+    B24_ERR_INVALID_CHAR,
+    B24_ERR_OVERFLOW,
 } b24_status;
 
 

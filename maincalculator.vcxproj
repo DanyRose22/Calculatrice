@@ -141,7 +141,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="base24.c" />
-    <ClCompile Include="main.c" />
+    <ClCompile Include="main.c">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="tests_base24.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="base24.h" />

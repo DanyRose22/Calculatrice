@@ -19,6 +19,7 @@ int main(void){
 	assert(b24_to_ll("NN", &v) == B24_OK && v == 575);
 	assert(b24_to_ll("a", &v) == B24_OK && v == 10);
 	assert(b24_to_ll("1a", &v) == B24_OK && v == 34);
+	assert(b24_to_ll("abc", &v) == B24_OK && v == 6036);
 
 	//-------------- les signes ---------------
 	assert(b24_to_ll("-1A", &v) == B24_OK && v == -34);
@@ -41,6 +42,7 @@ int main(void){
 	assert(b24_to_ll("", &v) == B24_ERR_EMPTY);
 	assert(b24_to_ll("z", &v) == B24_ERR_INVALID_CHAR);
 	assert(b24_to_ll("o", &v) == B24_ERR_INVALID_CHAR);
+	assert(b24_to_ll("1Z", &v) == B24_ERR_INVALID_CHAR);
 	assert(b24_to_ll("1A#", &v) == B24_ERR_INVALID_CHAR);
 	assert(b24_to_ll("12.5", &v) == B24_ERR_INVALID_CHAR);
 
@@ -54,13 +56,16 @@ int main(void){
 	assert(ll_to_b24(576, r, sizeof r) == B24_OK && strcmp(r, "100") == 0);
 	assert(ll_to_b24(-34, r, sizeof r) == B24_OK && strcmp(r, "-1A") == 0);
 
+	//--------------- test de taille du buffer ---------------
+
+	char petit[2];
+
+	assert(ll_to_b24(24, petit, sizeof petit) == B24_ERR_OVERFLOW);
+
 	//--------------- limites de long long ---------------
 
-	b24_status resultat = ll_to_b24(LLONG_MAX, r, sizeof r);
-
-	printf("Code retour : %d\n", resultat);
-	printf("Resultat obtenu : %s\n", r);
-	printf("Resultat attendu : ACD772JNC9L0L7\n");
+	assert(ll_to_b24(LLONG_MAX, r, sizeof r) == B24_OK);
+	assert(strcmp(r, "ACD772JNC9L0L7") == 0);
 	assert(b24_to_ll(r, &v) == B24_OK && v == LLONG_MAX);
 	assert(ll_to_b24(LLONG_MIN, r, sizeof r) == B24_OK && r[0] == '-');
 
@@ -71,7 +76,7 @@ int main(void){
 		assert(b24_to_ll(r, &v) == B24_OK && v == n);
 	}
 
-#ifdef TEST_OVERFLOW
+
 
 	assert(b24_to_ll("NNNNNNNNNNNNNNNNNNNN", &v) == B24_ERR_OVERFLOW);
 
@@ -81,7 +86,10 @@ int main(void){
 
 	assert(b24_to_ll(r, &v) == B24_OK && v == LLONG_MIN);
 
-#endif
+	assert(b24_to_ll("+", &v) == B24_ERR_EMPTY);
+
+	assert(b24_to_ll("12O", &v) == B24_ERR_INVALID_CHAR);
+
 
 	printf("Tous les tests sont OK\n");
 
