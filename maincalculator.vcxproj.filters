@@ -15,19 +15,19 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.c">
+    <ClCompile Include="src\base24.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="base24.c">
-      <Filter>Fichiers de ressources</Filter>
+    <ClCompile Include="src\main.c">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="tests_base24.c">
+    <ClCompile Include="test\tests_base24.c">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="base24.h">
-      <Filter>Fichiers de ressources</Filter>
+    <ClInclude Include="src\base24.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
