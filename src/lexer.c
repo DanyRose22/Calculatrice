@@ -19,7 +19,7 @@ static bool is_b24_digit(char c)
     return c >= 'A' && c <= 'N';
 }
 
-/* Si c est un operateur ou une parenthese, ecrit son type dans *type et retourne vrai. */
+//Si c est un operateur ou une parenthese, ecrit son type dans *type et retourne vrai. 
 static bool operator_type(char c, token_type* type)
 {
     switch (c)
@@ -35,8 +35,8 @@ static bool operator_type(char c, token_type* type)
 }
 
 /*
- * Lit le nombre qui commence a input[*i] et avance *i juste apres son dernier chiffre.
- * Retourne vrai si le nombre est valide et tient dans un long long.
+  Lit le nombre qui commence a input[*i] et avance *i juste apres son dernier chiffre.
+  Retourne vrai si le nombre est valide et tient dans un long long.
  */
 static bool read_number(const char* input, size_t* i, token* t)
 {
@@ -60,8 +60,8 @@ static bool read_number(const char* input, size_t* i, token* t)
 }
 
 /*
- * Lit un jeton a input[*i] (qui n'est pas un espace) et avance *i.
- * Retourne 0 si tout va bien, sinon la position de l'erreur (a partir de 1).
+  Lit un jeton a input[*i] (qui n'est pas un espace) et avance *i.
+  Retourne 0 si tout va bien, sinon la position de l'erreur (a partir de 1).
  */
 static size_t read_token(const char* input, size_t* i, token* t)
 {
