@@ -104,6 +104,7 @@ static bool command_matches(const char* line, const char* name)
 /* Affiche le résultat d'un calcul, écrit en base 24. */
 static void print_result(long long value)
 {
+    printf("(decimal : %lld)\n", value);
     char text[RESULT_SIZE];
 
     if (ll_to_b24(value, text, sizeof text) == B24_OK)
