@@ -8,7 +8,7 @@
 
 #define NUMBER_BUF_SIZE 64
 
-/* Vrai si c est un chiffre base 24 : 0-9, A-N ou a-n. */
+/* Vrai si c est un chiffre base 24 : 0-9/ A-N ou a-n. */
 static bool is_b24_digit(char c)
 {
     if (c >= '0' && c <= '9')
